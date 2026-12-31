@@ -26,7 +26,7 @@ const S=[
 ["Until 2027",`<div id="cd"></div>`],
 ["",`<div class="big">♥</div><p class="pair">✦✦</p><h1>Happy New Year, MR HASHIM ❤️</h1><p>Whatever this year brings, I hope it is kind to you. I hope you laugh a lot, rest when you are tired, and feel cared for.</p><p>Aur haan, meri wish simple hai: is saal hum ek dusre ko thora aur waqt dein.</p><p>— Urwa</p><button class="main" id="bonus">One more page, only for you</button>`]];
 let cur=-1,timers=[];
-const audio={};["opening","romantic","dreamy","celebration"].forEach(n=>{const a=audio[n]=new Audio(`assets/audio/${n}.mp3`);a.loop=true;a.preload="none";a.volume=0});
+const audio={};["opening","romantic","dreamy","celebration"].forEach(n=>{const a=audio[n]=new Audio(`${n}.mp3`);a.loop=true;a.preload="none";a.volume=0});
 let track="opening",on=store.get("music")!=="off",started=false,vol=.45;
 function music(n=track){track=n;if(!started)return;for(const[k,a]of Object.entries(audio)){const want=on&&k===n?vol:0;clearInterval(a.f);if(want&&a.paused)a.play().catch(()=>{});a.f=setInterval(()=>{const d=want-a.volume;if(Math.abs(d)<.05){a.volume=want;if(!want)a.pause();clearInterval(a.f)}else a.volume+=Math.sign(d)*.04},100)}$("#music").textContent=on?"❚❚ Music":"♫ Music"}
 $("#music").onclick=()=>{on=started?!on:true;started=true;store.set("music",on?"on":"off");music()};
